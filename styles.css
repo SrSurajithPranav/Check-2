@@ -1,0 +1,237 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #04080f;
+  --surface: #0d1520;
+  --card: #111c2d;
+  --border: #1e2d42;
+  --gold: #f0b429;
+  --gold2: #ffd700;
+  --red: #ef4444;
+  --blue: #3b82f6;
+  --green: #10b981;
+  --purple: #a78bfa;
+  --text: #e2e8f0;
+  --muted: #64748b;
+  --accent: #0ea5e9;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Rajdhani', sans-serif;
+  min-height: 100vh;
+}
+
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image:
+    linear-gradient(rgba(14,165,233,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(14,165,233,0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+#root { position: relative; z-index: 1; }
+
+.wrap { max-width: 900px; margin: 0 auto; padding: 24px 16px; }
+
+.header { text-align: center; margin-bottom: 32px; }
+.logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 80px; line-height: 1; letter-spacing: 8px;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold2) 50%, #ff8c00 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  filter: drop-shadow(0 0 30px rgba(240,180,41,0.4));
+}
+.tagline {
+  font-family: 'Space Mono', monospace; font-size: 11px;
+  letter-spacing: 4px; color: var(--muted); text-transform: uppercase; margin-top: 4px;
+}
+
+.card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 24px; margin-bottom: 16px;
+}
+.card-title {
+  font-family: 'Bebas Neue', sans-serif; font-size: 22px;
+  letter-spacing: 2px; color: var(--gold); margin-bottom: 16px;
+}
+
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.field label {
+  font-size: 11px; letter-spacing: 2px; color: var(--muted);
+  text-transform: uppercase; font-family: 'Space Mono', monospace;
+}
+.field input {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; color: var(--text); padding: 10px 14px;
+  font-family: 'Rajdhani', sans-serif; font-size: 16px; font-weight: 600;
+  outline: none; transition: border-color 0.2s;
+}
+.field input:focus { border-color: var(--gold); }
+
+.btn {
+  width: 100%; padding: 12px; border-radius: 8px; border: none; cursor: pointer;
+  font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 2px;
+  transition: all 0.2s;
+}
+.btn-gold { background: linear-gradient(135deg, var(--gold), #ff8c00); color: #000; }
+.btn-gold:hover { filter: brightness(1.1); transform: translateY(-1px); }
+.btn-blue { background: linear-gradient(135deg, var(--blue), #1d4ed8); color: #fff; }
+.btn-blue:hover { filter: brightness(1.1); transform: translateY(-1px); }
+.btn-green { background: linear-gradient(135deg, var(--green), #059669); color: #fff; }
+.btn-green:hover { filter: brightness(1.1); transform: translateY(-1px); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none !important; }
+
+.lobby-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media(max-width: 580px) { .lobby-grid { grid-template-columns: 1fr; } }
+
+.player-slot {
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; padding: 8px 14px; margin-bottom: 8px; font-weight: 600;
+}
+.slot-team { font-family: 'Space Mono', monospace; font-size: 11px; color: var(--gold); }
+.slot-you {
+  font-size: 10px; background: var(--gold); color: #000;
+  border-radius: 4px; padding: 2px 6px; font-family: 'Space Mono', monospace;
+}
+.room-code {
+  font-family: 'Bebas Neue', sans-serif; font-size: 48px; letter-spacing: 8px;
+  color: var(--gold); text-align: center; margin: 12px 0;
+  text-shadow: 0 0 20px rgba(240,180,41,0.4);
+}
+.room-hint {
+  text-align: center; font-family: 'Space Mono', monospace;
+  font-size: 11px; color: var(--muted); letter-spacing: 2px; margin-bottom: 16px;
+}
+
+.player-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+  padding: 24px; display: grid; grid-template-columns: 1fr auto;
+  gap: 20px; align-items: center; position: relative; overflow: hidden; margin-bottom: 16px;
+}
+.player-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--gold), #ff8c00, transparent);
+}
+.player-name { font-family: 'Bebas Neue', sans-serif; font-size: 42px; letter-spacing: 2px; line-height: 1; }
+.player-meta { display: flex; gap: 10px; margin-top: 8px; align-items: center; flex-wrap: wrap; }
+.role-badge {
+  font-size: 12px; font-weight: 700; letter-spacing: 1px;
+  padding: 4px 10px; border-radius: 20px; font-family: 'Space Mono', monospace;
+}
+.player-base { font-size: 13px; color: var(--muted); font-weight: 600; }
+
+.timer-block { text-align: center; min-width: 80px; }
+.timer-num { font-family: 'Bebas Neue', sans-serif; font-size: 64px; line-height: 1; }
+.timer-label { font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 2px; color: var(--muted); }
+.timer-urgent { color: var(--red); animation: pulse 0.5s ease infinite alternate; }
+.timer-normal { color: var(--gold); }
+@keyframes pulse { from { opacity: 1; } to { opacity: 0.5; } }
+
+.bid-section { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+@media(max-width: 500px) { .bid-section { grid-template-columns: 1fr 1fr; } }
+.bid-stat {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 16px; text-align: center;
+}
+.bid-stat-val { font-family: 'Bebas Neue', sans-serif; font-size: 24px; color: var(--gold); }
+.bid-stat-label {
+  font-size: 10px; color: var(--muted); letter-spacing: 2px;
+  font-family: 'Space Mono', monospace; text-transform: uppercase; margin-top: 2px;
+}
+
+.my-bar {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  padding: 14px 20px; display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; flex-wrap: wrap; margin-bottom: 16px;
+}
+.my-team-name { font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 2px; color: var(--gold); }
+.my-purse { font-family: 'Space Mono', monospace; font-size: 14px; color: var(--green); font-weight: 700; }
+
+.bid-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+.bid-btn {
+  flex: 1; min-width: 140px; background: linear-gradient(135deg, #1e3a5f, #1e40af);
+  border: 1px solid var(--blue); color: #93c5fd; border-radius: 8px; padding: 14px;
+  cursor: pointer; font-family: 'Bebas Neue', sans-serif; font-size: 18px; letter-spacing: 1px;
+  transition: all 0.15s; text-align: center;
+}
+.bid-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #1e40af, #2563eb);
+  color: #fff; transform: translateY(-2px);
+}
+.bid-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.bid-btn.primary {
+  background: linear-gradient(135deg, var(--gold), #ff8c00);
+  border-color: var(--gold2); color: #000;
+}
+.bid-btn.primary:hover:not(:disabled) { filter: brightness(1.1); color: #000; }
+
+.log-panel {
+  background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+  padding: 16px; max-height: 180px; overflow-y: auto;
+}
+.log-title { font-family: 'Bebas Neue', sans-serif; font-size: 16px; letter-spacing: 2px; color: var(--muted); margin-bottom: 10px; }
+.log-item { font-size: 12px; padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.04); font-family: 'Space Mono', monospace; color: #94a3b8; }
+.log-item.sold { color: var(--green); }
+.log-item.unsold { color: var(--red); }
+.log-item.bid { color: var(--accent); }
+
+.result-flash {
+  position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+  z-index: 100; pointer-events: none;
+}
+.flash-text {
+  font-family: 'Bebas Neue', sans-serif; font-size: 100px; letter-spacing: 10px;
+  animation: flashIn 0.3s ease, flashOut 0.5s ease 0.8s forwards;
+  text-shadow: 0 0 60px currentColor;
+}
+.flash-sold { color: var(--green); }
+.flash-unsold { color: var(--red); }
+@keyframes flashIn { from { opacity: 0; transform: scale(0.7); } to { opacity: 1; transform: scale(1); } }
+@keyframes flashOut { from { opacity: 1; } to { opacity: 0; } }
+
+.results-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+.result-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+.result-card.winner { border-color: var(--gold); box-shadow: 0 0 20px rgba(240,180,41,0.2); }
+.result-team-name { font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 2px; color: var(--gold); margin-bottom: 4px; }
+.result-purse { font-family: 'Space Mono', monospace; font-size: 12px; color: var(--green); margin-bottom: 10px; }
+.result-player-item { font-size: 11px; padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.06); color: #94a3b8; font-family: 'Space Mono', monospace; }
+.result-player-item span { color: var(--gold); }
+
+.winner-banner { text-align: center; margin-bottom: 28px; }
+.winner-banner h2 { font-family: 'Bebas Neue', sans-serif; font-size: 48px; letter-spacing: 4px; color: var(--gold); text-shadow: 0 0 40px rgba(240,180,41,0.5); }
+.winner-banner p { font-family: 'Space Mono', monospace; color: var(--muted); font-size: 12px; letter-spacing: 2px; margin-top: 4px; }
+
+.section-title {
+  font-family: 'Bebas Neue', sans-serif; font-size: 24px; letter-spacing: 3px; color: var(--muted);
+  margin: 24px 0 12px; display: flex; align-items: center; gap: 12px;
+}
+.section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+.unsold-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.unsold-chip {
+  background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3);
+  color: var(--red); border-radius: 6px; padding: 4px 10px;
+  font-family: 'Space Mono', monospace; font-size: 11px;
+}
+
+.error-msg {
+  background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3);
+  color: var(--red); border-radius: 8px; padding: 10px 14px;
+  font-family: 'Space Mono', monospace; font-size: 13px; margin-bottom: 12px;
+}
+
+.status-dot {
+  display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+  margin-right: 6px; animation: blink 1.5s ease infinite;
+}
+.status-dot.green { background: var(--green); }
+.status-dot.yellow { background: var(--gold); }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
